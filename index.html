@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XL-P Chemistry Syllabus - Interactive Book</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --book-bg: #f8f9fa;
+            --section-colors: {
+                1: #e3f2fd, /* Atomic Structure */
+                2: #f3e5f5, /* Structure & Bonding */
+                3: #e8f5e9, /* Block Elements */
+                4: #fff3e0, /* Chemical Equilibria */
+                5: #e0f2f1, /* Electrochemistry */
+                6: #fce4ec, /* Reaction Kinetics */
+                7: #fff8e1, /* Thermodynamics */
+                8: #e8eaf6, /* Organic Mechanisms */
+                9: #f1f8e9  /* Biomolecules */
+            };
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .sidebar {
+            flex: 0 0 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .content {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--book-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-list {
+            list-style: none;
+        }
+        
+        .section-list li {
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+        
+        .section-list li:hover {
+            transform: translateX(5px);
+            background-color: #f0f8ff;
+        }
+        
+        .section-list li.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-left-color: var(--accent-color);
+        }
+        
+        .section-content {
+            display: none;
+        }
+        
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+        
+        .summary-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid;
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .summary-title i {
+            margin-right: 10px;
+        }
+        
+        .trick-box {
+            background-color: #fffde7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--warning-color);
+        }
+        
+        .trick-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--warning-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .point-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .point-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+        
+        .point-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .trick-list li:before {
+            content: "💡";
+            color: var(--warning-color);
+        }
+        
+        .mnemonic {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .mnemonic strong {
+            color: var(--secondary-color);
+        }
+        
+        .color-code {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .color-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .section-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @media (max-width: 768px) {
+            .book-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-atom"></i> XL-P Chemistry Syllabus</h1>
+            <p class="subtitle">Compulsory for all XL candidates - Interactive Summary & Memory Tricks</p>
+        </header>
+        
+        <div class="book-container">
+            <div class="sidebar">
+                <h3><i class="fas fa-bookmark"></i> Sections</h3>
+                <ul class="section-list">
+                    <li class="active" data-section="1">1. Atomic Structure & Periodicity</li>
+                    <li data-section="2">2. Structure and Bonding</li>
+                    <li data-section="3">3. s, p and d Block Elements</li>
+                    <li data-section="4">4. Chemical Equilibria</li>
+                    <li data-section="5">5. Electrochemistry</li>
+                    <li data-section="6">6. Reaction Kinetics</li>
+                    <li data-section="7">7. Thermodynamics</li>
+                    <li data-section="8">8. Organic Reaction Mechanisms</li>
+                    <li data-section="9">9. Chemistry of Biomolecules</li>
+                </ul>
+                
+                <div class="color-code">
+                    <div class="color-item">
+                        <div class="color-box" style="background-color: #e3f2fd;"></div>
+                        <span>Summary Points</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background-color: #fffde7;"></div>
+                        <span>Memory Tricks</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <!-- Section 1 -->
+                <div class="section-content active" id="section-1">
+                    <h2 class="section-title" style="border-color: #2196f3;">
+                        <i class="fas fa-atom section-icon"></i> Section 1: Atomic Structure and Periodicity
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #2196f3;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #2196f3;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Planck's Quantum Theory: Energy is quantized (E = hν)</li>
+                            <li>Wave-particle duality: Electrons exhibit both wave and particle properties</li>
+                            <li>Uncertainty Principle: Cannot precisely know both position and momentum of electron</li>
+                            <li>Bohr vs Quantum Model: Bohr has fixed orbits, QM has probability clouds</li>
+                            <li>Electronic Configuration: Follow Aufbau principle, Hund's rule, Pauli exclusion</li>
+                            <li>Periodic Properties: Ionization energy, electron affinity, electronegativity, atomic size trends</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Periodic Trends:</strong> "I Eat Apples" for Ionization energy, Electron affinity, Atomic size (I.E. increases, E.A. increases, Atomic size decreases across period)</li>
+                            <li><strong>Electron Configuration:</strong> "So Poor Dogs Can't Fly" for s, p, d, f orbitals (1s, 2s 2p, 3s 3p 3d, etc.)</li>
+                            <li><strong>Hund's Rule:</strong> "Buses before couples" - electrons occupy empty seats first before pairing up</li>
+                            <li><strong>Pauli Exclusion:</strong> "No twins in same seat" - no two electrons can have all four quantum numbers same</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Periodic Table Groups:</strong> "Happy Henry Lives Beside Boron Cottage, Near Our Friend Nelly Nancy Mg Allen. Silly Patrick Stays Close. Arthur Kisses Carrie" for H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 2 -->
+                <div class="section-content" id="section-2">
+                    <h2 class="section-title" style="border-color: #9c27b0;">
+                        <i class="fas fa-link section-icon"></i> Section 2: Structure and Bonding
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #9c27b0;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #9c27b0;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Ionic Bonding: Electron transfer, formed between metals and non-metals</li>
+                            <li>Covalent Bonding: Electron sharing, MO and VB theories explain bonding</li>
+                            <li>VSEPR Theory: Predicts molecular geometry based on electron pair repulsion</li>
+                            <li>Hybridization: Mixing of atomic orbitals to form new hybrid orbitals</li>
+                            <li>Resonance: Delocalization of electrons in molecules</li>
+                            <li>Hydrogen Bonding: Special dipole-dipole interaction with H-F, H-O, H-N</li>
+                            <li>Lattice Energy: Born-Haber cycle calculates energy to form ionic solid</li>
+                            <li>HSAB Principle: Hard acids like hard bases, soft acids like soft bases</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>VSEPR Shapes:</strong> "Linear, Bent, Trigonal, Tetrahedral, Trigonal Bipyramidal, Octahedral" - remember "Little Boys Take Tulips To Orchard"</li>
+                            <li><strong>Hybridization:</strong> Count sigma bonds + lone pairs: 2=sp, 3=sp², 4=sp³, 5=sp³d, 6=sp³d²</li>
+                            <li><strong>Bond Order:</strong> "Single, Double, Triple" - strength increases, length decreases</li>
+                            <li><strong>HSAB:</strong> Hard acids are small, high charge density; Soft acids are large, low charge density</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Molecular Geometry:</strong> "AXE Method" - A=central atom, X=ligands, E=lone pairs. AX₂: linear, AX₃: trigonal planar, AX₂E: bent, AX₄: tetrahedral, AX₃E: trigonal pyramidal, AX₂E₂: bent
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3 -->
+                <div class="section-content" id="section-3">
+                    <h2 class="section-title" style="border-color: #4caf50;">
+                        <i class="fas fa-flask section-icon"></i> Section 3: s, p and d Block Elements
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #4caf50;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #4caf50;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Alkali & Alkaline Earth Metals: Highly reactive, form basic oxides, ionic hydrides</li>
+                            <li>B, Al, Si, N, P, S: Important p-block elements with varied chemistry</li>
+                            <li>3d Elements: Transition metals with variable oxidation states, colored compounds</li>
+                            <li>Coordination Complexes: Central metal ion surrounded by ligands</li>
+                            <li>Crystal Field Theory: Explains color and magnetic properties of complexes</li>
+                            <li>Isomerism: Structural, geometrical and optical isomers in complexes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Periodic Groups:</strong> "LiNa Ki Ruby Cse Friendship" for alkali metals (Li, Na, K, Rb, Cs, Fr)</li>
+                            <li><strong>Oxidation States:</strong> For transition metals, common states are +2 and +3</li>
+                            <li><strong>Spectrochemical Series:</strong> "I- Br- Cl- F- OH- H2O NH3 en CN-" (weak to strong field)</li>
+                            <li><strong>Crystal Field Splitting:</strong> d orbitals split in octahedral field: t₂g (dxy, dxz, dyz) and eg (dx²-y², dz²)</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Coordination Number & Geometry:</strong> CN=2: linear, CN=4: tetrahedral/square planar, CN=6: octahedral. Remember "2L, 4T/SP, 6O"
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 4 -->
+                <div class="section-content" id="section-4">
+                    <h2 class="section-title" style="border-color: #ff9800;">
+                        <i class="fas fa-balance-scale section-icon"></i> Section 4: Chemical Equilibria
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #ff9800;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #ff9800;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Colligative Properties: Osmotic pressure, boiling point elevation, freezing point depression</li>
+                            <li>Ionic Equilibria: Acid-base equilibria in solution</li>
+                            <li>Solubility Product (Ksp): Equilibrium constant for sparingly soluble salts</li>
+                            <li>Common Ion Effect: Decreases solubility or ionization</li>
+                            <li>pH: -log[H⁺], buffers resist pH change</li>
+                            <li>Hydrolysis: Salt + water → acid + base</li>
+                            <li>Equilibrium Constants: Kc (concentration), Kp (pressure), Kx (mole fraction)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>pH calculation:</strong> pH = -log[H⁺], pOH = -log[OH⁻], pH + pOH = 14</li>
+                            <li><strong>Henderson-Hasselbalch:</strong> pH = pKa + log([salt]/[acid]) for buffers</li>
+                            <li><strong>Le Chatelier's Principle:</strong> "If you stress a system at equilibrium, it will shift to relieve that stress"</li>
+                            <li><strong>Solubility Rules:</strong> "All nitrates are soluble, all sodium/potassium salts are soluble"</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Buffer Action:</strong> "Acid attacks base, base attacks acid" - buffers contain weak acid and its conjugate base that neutralize added H⁺ or OH⁻
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 5 -->
+                <div class="section-content" id="section-5">
+                    <h2 class="section-title" style="border-color: #00bcd4;">
+                        <i class="fas fa-bolt section-icon"></i> Section 5: Electrochemistry
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #00bcd4;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #00bcd4;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Conductance: Measure of solution's ability to conduct electricity</li>
+                            <li>Kohlrausch Law: Λₘ° = λₐ° + λ𝒸° (limiting molar conductivity is sum of ionic conductivities)</li>
+                            <li>Cell Potential (EMF): Driving force for redox reaction in electrochemical cell</li>
+                            <li>Nernst Equation: E = E° - (RT/nF) ln Q</li>
+                            <li>Thermodynamics: ΔG = -nFE, relation between E° and equilibrium constant</li>
+                            <li>Applications: Batteries, corrosion, electroplating, pH measurement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Cell Notation:</strong> Anode | electrolyte || electrolyte | Cathode (AN OX, RED CAT - oxidation at anode, reduction at cathode)</li>
+                            <li><strong>Nernst Equation:</strong> E = E° - (0.059/n) log Q at 298K</li>
+                            <li><strong>EMF and Spontaneity:</strong> Positive E = spontaneous reaction, Negative E = non-spontaneous</li>
+                            <li><strong>Electrochemical Series:</strong> "Li K Ba Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Hg Ag Au" - increasing reduction potential</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Galvanic vs Electrolytic Cells:</strong> "Galvanic gives, Electrolytic takes" - Galvanic cells produce electricity, Electrolytic cells use electricity for chemical change
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 6 -->
+                <div class="section-content" id="section-6">
+                    <h2 class="section-title" style="border-color: #e91e63;">
+                        <i class="fas fa-tachometer-alt section-icon"></i> Section 6: Reaction Kinetics
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #e91e63;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #e91e63;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Rate Constant (k): Proportionality constant in rate law</li>
+                            <li>Order of Reaction: Sum of exponents in rate law</li>
+                            <li>Molecularity: Number of molecules colliding in elementary step</li>
+                            <li>Activation Energy (Ea): Minimum energy required for reaction</li>
+                            <li>Zero, First, Second Order: Different rate equations and half-lives</li>
+                            <li>Catalysis: Speeds up reaction without being consumed</li>
+                            <li>Enzyme Kinetics: Michaelis-Menten equation, inhibition types</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Arrhenius Equation:</strong> k = A e^(-Ea/RT) - "All exponential equations are kinetic"</li>
+                            <li><strong>Half-life formulas:</strong> Zero order: t½ = [A]₀/2k, First order: t½ = 0.693/k, Second order: t½ = 1/k[A]₀</li>
+                            <li><strong>Order Determination:</strong> Unit of k reveals order: mol L⁻¹ s⁻¹ (0), s⁻¹ (1), L mol⁻¹ s⁻¹ (2)</li>
+                            <li><strong>Catalyst Action:</strong> "Catalysts provide alternative pathway with lower activation energy"</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Michaelis-Menten:</strong> v = Vmax[S]/(Km + [S]) - At low [S], v ∝ [S]; at high [S], v = Vmax. Km is substrate concentration at half Vmax
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 7 -->
+                <div class="section-content" id="section-7">
+                    <h2 class="section-title" style="border-color: #ffc107;">
+                        <i class="fas fa-fire section-icon"></i> Section 7: Thermodynamics
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #ffc107;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #ffc107;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>State vs Path Functions: ΔU, ΔH, ΔS, ΔG are state functions; q, w are path functions</li>
+                            <li>First Law: ΔU = q + w (conservation of energy)</li>
+                            <li>Enthalpy (H): H = U + PV, ΔH = qp (heat at constant pressure)</li>
+                            <li>Hess's Law: ΔH for reaction is sum of ΔH for steps</li>
+                            <li>Second Law: ΔSuniverse > 0 for spontaneous process</li>
+                            <li>Gibbs Free Energy: ΔG = ΔH - TΔS, negative ΔG = spontaneous</li>
+                            <li>Gibbs-Helmholtz: Relationship between ΔG, ΔH, and ΔS</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Spontaneity:</strong> ΔG < 0 = spontaneous, ΔG > 0 = non-spontaneous, ΔG = 0 = equilibrium</li>
+                            <li><strong>Thermodynamic Relations:</strong> "Good Horses Need Special Care" for G, H, N, S, C (Gibbs, Helmholtz, Nernst, entropy, heat capacity)</li>
+                            <li><strong>Hess's Law:</strong> "The total enthalpy change is independent of the pathway"</li>
+                            <li><strong>Kirchoff's Equation:</strong> ΔH₂ - ΔH₁ = ΔCp(T₂ - T₁) for temperature dependence of ΔH</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Remember ΔG signs:</strong> "Negative is Nice (spontaneous), Positive is Problematic (non-spontaneous), Zero is Zen (equilibrium)"
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 8 -->
+                <div class="section-content" id="section-8">
+                    <h2 class="section-title" style="border-color: #3f51b5;">
+                        <i class="fas fa-cogs section-icon"></i> Section 8: Organic Reaction Mechanisms
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #3f51b5;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #3f51b5;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Acids and Bases: Bronsted-Lowry and Lewis definitions</li>
+                            <li>Electronic Effects: Inductive, resonance, hyperconjugation</li>
+                            <li>Stereochemistry: Optical isomerism (chirality), geometrical isomerism (cis-trans)</li>
+                            <li>Reaction Mechanisms: SN1, SN2, E1, E2, radical reactions</li>
+                            <li>Elimination Rules: Hoffmann (less substituted alkene), Saytzeff (more substituted)</li>
+                            <li>Addition Reactions: Markovnikov (H adds to less substituted C), Anti-Markovnikov (peroxide effect)</li>
+                            <li>Electrophilic Aromatic Substitution: Orientation effects of substituents</li>
+                            <li>Functional Group Tests: Identification by chemical tests</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>SN1 vs SN2:</strong> SN1 = Unimolecular (two steps, carbocation), SN2 = Bimolecular (one step, backside attack)</li>
+                            <li><strong>Markovnikov's Rule:</strong> "The rich get richer" - H adds to carbon with more H's already</li>
+                            <li><strong>Cahn-Ingold-Prelog:</strong> Sequence rules: Atomic number > Mass > Alphabetical</li>
+                            <li><strong>Aromaticity:</strong> "Planar, cyclic, conjugated, Hückel's rule (4n+2 π electrons)"</li>
+                            <li><strong>E1 vs E2:</strong> E1: two steps, carbocation, Zaitsev product; E2: one step, anti-periplanar, Hofmann with bulky base</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Activating/Deactivating Groups for EAS:</strong> "O-PAN" for ortho-para directors: -O-, -NH₂, -OH, -OR, -NHR, -alkyl; "META" for meta directors: -NO₂, -CN, -COOH, -SO₃H, -CHO, -COR
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 9 -->
+                <div class="section-content" id="section-9">
+                    <h2 class="section-title" style="border-color: #8bc34a;">
+                        <i class="fas fa-dna section-icon"></i> Section 9: Chemistry of Biomolecules
+                    </h2>
+                    
+                    <div class="summary-box" style="border-left-color: #8bc34a;">
+                        <div class="summary-title">
+                            <i class="fas fa-list-check" style="color: #8bc34a;"></i> Key Points Summary
+                        </div>
+                        <ul class="point-list">
+                            <li>Amino Acids: 20 standard α-amino acids, chiral (except glycine), zwitterionic</li>
+                            <li>Proteins: Polypeptide chains, primary to quaternary structure</li>
+                            <li>Nucleic Acids: DNA and RNA, nucleotides (base + sugar + phosphate)</li>
+                            <li>Peptide Sequencing: Edman degradation (N-terminal), enzymatic cleavage</li>
+                            <li>DNA Sequencing: Sanger method (dideoxy chain termination), enzymatic methods</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="trick-box">
+                        <div class="trick-title">
+                            <i class="fas fa-lightbulb" style="color: #ff9800;"></i> Memory Tricks & Mnemonics
+                        </div>
+                        <ul class="point-list trick-list">
+                            <li><strong>Amino Acid Categories:</strong> "Nonpolar: GAV LIMP, Polar: ST CYN Q, Acidic: DE, Basic: HRK"</li>
+                            <li><strong>DNA Bases:</strong> "Pure As Gold" for purines (Adenine, Guanine); "CUT the Py" for pyrimidines (Cytosine, Uracil, Thymine)</li>
+                            <li><strong>Protein Structure:</strong> "Primary: sequence, Secondary: α-helix/β-sheet, Tertiary: 3D folding, Quaternary: multiple chains"</li>
+                            <li><strong>Genetic Code:</strong> Three nucleotides = one codon = one amino acid (with exceptions)</li>
+                        </ul>
+                        
+                        <div class="mnemonic">
+                            <strong>Essential Amino Acids:</strong> "PVT TIM HALL" for Phe, Val, Thr, Trp, Ile, Met, His, Arg, Leu, Lys (10 essential amino acids)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="prev-btn"><i class="fas fa-arrow-left"></i> Previous Section</button>
+                    <button id="next-btn">Next Section <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>XL-P Chemistry Syllabus Summary | Interactive Study Guide | Created for GATE XL Candidates</p>
+            <p>Remember to practice problems alongside theory for best preparation results!</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sectionItems = document.querySelectorAll('.section-list li');
+            const sectionContents = document.querySelectorAll('.section-content');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSection = 1;
+            const totalSections = 9;
+            
+            // Function to show a specific section
+            function showSection(sectionNumber) {
+                // Update active state in sidebar
+                sectionItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (parseInt(item.getAttribute('data-section')) === sectionNumber) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Show corresponding content
+                sectionContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `section-${sectionNumber}`) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                currentSection = sectionNumber;
+            }
+            
+            // Event listeners for sidebar items
+            sectionItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const sectionNumber = parseInt(this.getAttribute('data-section'));
+                    showSection(sectionNumber);
+                });
+            });
+            
+            // Event listeners for navigation buttons
+            prevBtn.addEventListener('click', function() {
+                if (currentSection > 1) {
+                    showSection(currentSection - 1);
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentSection < totalSections) {
+                    showSection(currentSection + 1);
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowLeft' && currentSection > 1) {
+                    showSection(currentSection - 1);
+                } else if (event.key === 'ArrowRight' && currentSection < totalSections) {
+                    showSection(currentSection + 1);
+                }
+            });
+            
+            // Initialize with first section active
+            showSection(1);
+        });
+    </script>
+</body>
+</html>
